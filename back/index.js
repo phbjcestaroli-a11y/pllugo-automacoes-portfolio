@@ -1,5 +1,5 @@
 import express from 'express';
-import cors from 'cors';
+import authorize from './authorize.cjs';
 import path from 'node:path';
 import fs from 'node:fs';
 import { fileURLToPath } from 'node:url';
@@ -36,13 +36,14 @@ console.log(`📂 Downloads serão salvos em: ${outputsDir}\n`);
 const app = express();
 const PORT = process.env.PORT || 3001;
 
-app.use(cors());
+app.get('/health', (_req,res) => res.json({ok:true}));
+app.use((req,res,next) => { if (authorize(req,res)) next(); });
 app.use(express.json());
 
 // Expõe a configuração atual para o frontend
 app.get('/api/config', (req, res) => {
   res.json({
-    downloadPath: outputsDir,
+    downloadPath: "outputs",
     headless: clientConfig.headless ?? false,
   });
 });
@@ -65,7 +66,7 @@ app.get('/api/outputs', (req, res) => {
       return {
         filename,
         url: `/outputs/${filename}`,
-        fullPath: filePath,          // caminho real no disco (para info)
+
         size: stats.size,
         createdAt: stats.birthtime || stats.mtime,
       };

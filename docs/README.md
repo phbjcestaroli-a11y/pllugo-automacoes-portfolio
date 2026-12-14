@@ -1,5 +1,13 @@
 # Pllugo • Painel de automações JMS
 
+**🚧 Em desenvolvimento**
+
+[**Testar demonstração sem login →**](https://phbjcestaroli-a11y.github.io/phbjcestaroli-a11y/entregas/)
+
+Execute o relatório de SLA e acompanhe os eventos no painel. A simulação usa três remessas fictícias, duas entregues e uma pendente. O acesso real ao JMS e os demais fluxos dependem de configuração e validação.
+
+![Demonstração com dados fictícios](demo.gif)
+
 O painel acompanha a exportação do relatório de SLA por motorista, da consulta de despachos até o download da planilha. A tela mostra o andamento em tempo real e reúne os arquivos gerados.
 
 ## Como funciona
@@ -9,6 +17,8 @@ O painel acompanha a exportação do relatório de SLA por motorista, da consult
 - **Automação** — `back/runner.js` seleciona o fluxo Playwright em `back/automations/`. Apenas o relatório de SLA está marcado como disponível.
 
 ## Executar localmente
+
+A versão completa exige o usuário `admin` e uma senha forte em `APP_PASSWORD` no ambiente do processo Node.js. Sem a senha, as operações protegidas retornam HTTP 503. Use HTTPS em produção. A demonstração pública é independente desse servidor.
 
 Na raiz, com Node.js e npm instalados, execute os comandos abaixo.
 
@@ -30,3 +40,11 @@ npm start
 ```
 
 O Vite gera `dist/` na raiz. O Dockerfile executa o mesmo build e o servidor usa a porta definida por `PORT`, com padrão 3001. Mantenha o painel em ambiente restrito, pois ele oferece interação com o navegador e acesso aos relatórios.
+
+## Testes automatizados
+
+Execute na raiz.
+
+```bash
+node --test back/authorize.test.cjs
+```

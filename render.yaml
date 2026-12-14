@@ -10,5 +10,5 @@ services:
         sync: false        # preencher no painel do Render
       - key: JMS_PASSWORD
         sync: false        # preencher no painel do Render
-    healthCheckPath: /api/automations
+    healthCheckPath: /health
     autoDeploy: true       # faz deploy automático quando você faz push no GitHub

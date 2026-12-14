@@ -13,7 +13,7 @@ export function ExecutionModal({ activeAutomation, logs, status, result, liveIma
   const termRef = useRef(null);
   const imgRef = useRef(null);
 
-  const [activeTab, setActiveTab]   = useState('live'); // 'live' ou 'logs'
+  const [activeTab, setActiveTab]   = useState('logs'); // 'live' ou 'logs'
   const [inputText, setInputText]   = useState('');
   const [sending, setSending]       = useState(false);
   const [lastAction, setLastAction] = useState('');
