@@ -1,0 +1,38 @@
+# Dependências do Node.js
+node_modules/
+
+# Perfil persistente do Playwright (não vai pro servidor — será recriado)
+.playwright-jms-profile/
+
+# Arquivos de saída gerados pelo robô
+outputs/
+
+# Logs e screenshots de erro
+*.png
+erro-*.png
+
+# Variáveis de ambiente locais
+.env
+.env.local
+
+# Configuração local do cliente
+pllugo.config.json
+
+# macOS
+.DS_Store
+
+# Build do Vite
+dist/
+
+*.xlsx
+*.xls
+.env.*
+!.env.example
+
+# Arquivos locais e credenciais
+*.pem
+*.p12
+*.key
+*.log
+.env.*
+!.env.example

@@ -1,0 +1,14 @@
+services:
+  - type: web
+    name: pllugo-automacoes
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: JMS_USER
+        sync: false        # preencher no painel do Render
+      - key: JMS_PASSWORD
+        sync: false        # preencher no painel do Render
+    healthCheckPath: /api/automations
+    autoDeploy: true       # faz deploy automático quando você faz push no GitHub
